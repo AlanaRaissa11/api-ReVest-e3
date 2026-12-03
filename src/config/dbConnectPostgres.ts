@@ -2,7 +2,7 @@
 import "dotenv/config";
 
 //Motor responsável por traduzir os comandos JS/TS em consultas SQL
-import { PrismaClient } from "../";
+import { PrismaClient } from "../generated/prisma/client.js";
 
 //Adaptador oficial do Prisma para o Postgre (utilizar driver JS Externo)
 import { PrismaPg } from "@prisma/adapter-pg";
