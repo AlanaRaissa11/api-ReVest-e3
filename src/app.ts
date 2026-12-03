@@ -22,5 +22,6 @@ app.get("/", (req: Request, res: Response) => {
 
 //REGISTRAR AS ROTAS DE "PRODUTOS" NA APLICAÇÃO
 app.use(produtosRoutes);
+app.use(authRoutes);
 
 export default app;
