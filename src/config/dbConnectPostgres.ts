@@ -25,26 +25,28 @@ const pool = new pg.Pool ({ connectionString });
 const adapter = new PrismaPg(pool);
 
 //Instancia o PrismaClient e passa o adaptador como configuração
-const prisma = new PrismaClient ({ adapter });
+const basePrisma = new PrismaClient ({ adapter });
 
 const prisma = basePrisma.$extends({
-    query:{
-        produtos:{
-            async $a11Operations({args, query}) {
+    query: {
+        produtos: {
+            async $allOperations({ args, query }) {
                 const userID = rlsStore.getStore();
 
-                if(!userID){
-                    return query (args);
+                if (!userID) {
+                    return query(args);
                 }
 
-                const [,result] = await basePrisma.$transaction({
-                    base.prisma.$executeRaw 'SELECT set_config('app.current_user_id', ${userID},
+                const [, result] = await basePrisma.$transaction([
+                    basePrisma.$executeRaw`SELECT set_config('app.current_user_id', ${userID}, true)`,
                     query(args),
-                });
+                ]);
+
                 return result;
             }
         }
     }
-})
+});
+
 
 export default prisma;

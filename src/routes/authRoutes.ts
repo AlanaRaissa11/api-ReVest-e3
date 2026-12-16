@@ -9,6 +9,6 @@ const userRepository = new PostgresUserRepository();
 const authController = new AuthController(userRepository);
 
 authRoutes.post("/register", authController.register);
-authRoutes.post("/login"), authController.login;
+authRoutes.post("/login", authController.login);
 
 export default authRoutes;
