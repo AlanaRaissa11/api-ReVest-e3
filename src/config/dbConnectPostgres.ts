@@ -29,9 +29,9 @@ const basePrisma = new PrismaClient ({ adapter });
 
 const prisma = basePrisma.$extends({
     query: {
-        produtos: {
+        produto: {
             async $allOperations({ args, query }) {
-                const userID = rlsStore.getStore();
+                const userID = rlsStorage.getStore();
 
                 if (!userID) {
                     return query(args);

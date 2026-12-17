@@ -39,7 +39,7 @@ router.get("/produtos/:id", (req, res) => ProdutoController.buscarPorId(req, res
 router.post("/produtos", authMiddleware,validarDados(criarProdutoValidator), (req, res) => ProdutoController.cadastrar(req, res));
 router.put("/produtos/:id", authMiddleware,validarDados(criarProdutoValidator), (req, res) => ProdutoController.atualizar(req as any, res));
 router.patch("/produtos/:id", authMiddleware,validarDados(atualizarProdutoValidator), (req, res) => ProdutoController.atualizarParcial(req as any, res));
-router.delete("/produtos/:id",authMiddleware, (req, res) => ProdutoController.deletar(req, res));
+router.delete("/produtos/:id",authMiddleware, (req, res) => ProdutoController.deletar(req as any, res));
 
 //EXPORTAÇÃO DO GERENCIADOR DE ROTAS PARA APP.TS
 export default router;
