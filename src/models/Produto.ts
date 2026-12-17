@@ -1,4 +1,5 @@
 import mongoose, {Schema, Document, type InferSchemaType} from "mongoose"
+import type { required } from "zod/mini";
 
 
 //DEFINIÇÃO DO SCHEMA MAPEANDO OS CAMPOS
@@ -6,7 +7,7 @@ const produtosSchema = new Schema (
     {
         name: {type: String, required: true},
         category: {type: String, required: true},
-        price: {type: Number, require: true},
+        price: {type: Number, required: true},
         size: {type: Number, required: true},
         stock: {type: Number, required: true},
         description: {type: String, required: true},
